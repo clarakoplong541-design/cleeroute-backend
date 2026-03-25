@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Interface CleeRoute</title>
+</head>
+<body>
+  <h1>Liste des trajets</h1>
+  <ul id="routeList"></ul>
+
+  <script>
+    // Remplacez cette URL par l'URL de votre backend sur Railway
+    const apiUrl = "http://localhost:3000/routes";
+
+    fetch(apiUrl)
+      .then(res => res.json())
+      .then(routes => {
+        const list = document.getElementById("routeList");
+        routes.forEach(route => {
+          const li = document.createElement("li");
+          li.textContent = `${route.from} → ${route.to}`;
+          list.appendChild(li);
+        });
+      })
+      .catch(err => console.error("Erreur API:", err));
+  </script>
+</body>
+</html>
